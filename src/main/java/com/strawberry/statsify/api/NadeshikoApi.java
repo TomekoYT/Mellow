@@ -14,7 +14,7 @@ import java.text.DecimalFormat;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class NadeshikoApi {
+public class NadeshikoApi implements StatsProvider {
 
     private final MojangApi mojangApi;
 
@@ -22,7 +22,8 @@ public class NadeshikoApi {
         this.mojangApi = mojangApi;
     }
 
-    public String nadeshikoAPI(String uuid) {
+    @Override
+    public String fetchPlayerData(String uuid) {
         HttpURLConnection connection = null;
         try {
             String urlString =
@@ -71,6 +72,7 @@ public class NadeshikoApi {
         return "";
     }
 
+    @Override
     public String fetchPlayerStats(String playerName) throws IOException {
         String uuid = PlayerUtils.getUUIDFromPlayerName(playerName);
         if (uuid == null) {
@@ -83,7 +85,7 @@ public class NadeshikoApi {
                 );
             }
         }
-        String stjson = nadeshikoAPI(uuid);
+        String stjson = fetchPlayerData(uuid);
         if (stjson == null || stjson.isEmpty()) {
             return " §cFailed to get stats for " + playerName;
         }
